@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EncantArt | Agencia de Decoraciones Mágicas</title>
+    <style>
+        /* --- ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #FFF0F5; /* Fondo rosa pálido de base para suavizar */
+            color: #2B2D42;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- BOTONES --- */
+        .btn-whatsapp {
+            background-color: #25D366; /* Verde WhatsApp */
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn-flotante {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 60px;
+            font-size: 32px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        /* --- ENCABEZADO / HERO (Rosa Barbie Intenso) --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #FF1493 0%, #FF007F 100%); /* Fondo Rosa Barbie */
+            color: #FFFFFF;
+            border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            color: #FFE5EC;
+        }
+
+        .hero-image {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 18px;
+            display: block;
+        }
+
+        /* --- SECCIÓN SERVICIOS DE DECORACIÓN --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #FF007F; /* Título Rosa Barbie */
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6C757D;
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background-color: #FFFFFF; /* Tarjetas Blancas Impolutas */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.08);
+            border: 1px solid #FFE5EC;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 0, 127, 0.2);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 250px;
+            background-color: #FFE5EC;
+            overflow: hidden;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-content h3 {
+            font-size: 1.6rem;
+            color: #FF007F;
+            margin-bottom: 15px;
+        }
+
+        .card-content p {
+            color: #4A4A4A;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        /* --- SECCIÓN GALERÍA DE ARTE VISUAL --- */
+        .galeria-section {
+            background-color: #FFFFFF;
+            padding: 60px 0;
+            margin-top: 60px;
+            border-radius: 30px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .polaroid {
+            background: #FFF0F5;
+            padding: 15px;
+            padding-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #FFE5EC;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .polaroid p {
+            font-weight: bold;
+            color: #FF1493;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #FF007F; /* Cierre en Rosa Barbie */
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 20px;
+                border-radius: 0 0 30px 30px;
+            }
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/TU_NUMERO_AQUI" class="btn-flotante" target="_blank">📱</a>
+
+    <!-- 1. SECCIÓN HERO (Fondo Rosa Barbie) -->
+    <section class="hero">
+        <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding:0;">
+            <div class="hero-text">
+                <h1>Hacemos Realidad el Evento de tus Sueños con EncantArt</h1>
+                <p>Creamos atmósferas mágicas, elegantes y llenas de color. Desde arcos de globos espectaculares hasta decoraciones temáticas exclusivas que tus invitados jamás olvidarán.</p>
+                <a href="https://wa.me/TU_NUMERO_AQUI" class="btn-whatsapp" target="_blank">🟢 Cotizar Mi Evento por WhatsApp</a>
+            </div>
+            <div class="hero-image">
+                <!-- REEMPLAZA ESTA URL POR LA FOTO PRINCIPAL DE TU MEJOR EVENTO O TU LOGO -->
+                <img src="logo.png" alt="Decoraciones EncantArt">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SECCIÓN LÍNEAS DE DECORACIÓN -->
+    <section class="container">
+        <h2 class="section-title">Nuestras Especialidades</h2>
+        <p class="section-subtitle">Diseños exclusivos adaptados a tu celebración</p>
+        
+        <div class="services-grid">
+            
+            <!-- SERVICIO 1: GLOBOS -->
+            <div class="service-card">
+                <div class="card-img-container">
+                    <!-- REEMPLAZA ESTA URL POR UNA FOTO DE DECORACIÓN CON GLOBOS -->
+                    <img src="logo.png" alt="Arte con Globos">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h3>🎈 Arte & Bouquets de Globos</h3>
+                        <p>Arcos orgánicos, paredes de globos, fondos fotográficos y diseños gigantes que llenan de alegría y dinamismo cualquier espacio. Usamos combinaciones cromáticas en tendencia.</p>
+                    </div>
+                    <a href="https://wa.me/TU_NUMERO_AQUI?text=Hola%20EncantArt,%20me%20interesa%20una%20decoración%20con%20globos" class="btn-whatsapp" target="_blank">🟢 Consultar Diseños</a>
+                </div>
+            </div>
+
+            <!-- SERVICIO 2: EVENTOS SOCIALES -->
+            <div class="service-card">
+                <div class="card-img-container">
+                    <!-- REEMPLAZA ESTA URL POR UNA FOTO DE CUMPLEAÑOS/XV AÑOS -->
+                    <img src="cumple.png" alt="Eventos Sociales">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h3>✨ Fiestas Temáticas y Cumpleaños</h3>
+                        <p>Diseñamos la temática que imagines para cumpleaños, XV años, Baby Showers y aniversarios. Cuidamos cada pequeño detalle, desde las mesas de dulces hasta el escenario principal.</p>
+                    </div>
+                    <a href="https://wa.me/TU_NUMERO_AQUI?text=Hola%20EncantArt,%20quiero%20cotizar%20la%20decoración%20de%20un%20cumpleaños" class="btn-whatsapp" target="_blank">🟢 Cotizar Mi Fiesta</a>
+                </div>
+            </div>
+
+            <!-- SERVICIO 3: BODAS Y ELEGANCIA -->
+            <div class="service-card">
+                <div class="card-img-container">
+                    <!-- REEMPLAZA ESTA URL POR UNA FOTO DE BODAS O CENAS ELEGANTES -->
+                    <img src="boda.png" alt="Decoración de Bodas">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h3>💍 Bodas y Eventos Glam</h3>
+                        <p>Estilo sofisticado para momentos memorables. Montajes de mesas principales, arreglos florales delicados, luces de hadas y mobiliario seleccionado para crear un ambiente romántico y lujoso.</p>
+                    </div>
+                    <a href="https://wa.me/TU_NUMERO_AQUI?text=Hola%20EncantArt,%20necesito%20información%20para%20un%20evento%20elegante" class="btn-whatsapp" target="_blank">🟢 Solicitar Asesoría Glam</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN GALERÍA INTERACTIVA -->
+    <div class="galeria-section">
+        <div class="container" style="padding: 0 20px;">
+            <h2 class="section-title">El Portafolio de EncantArt</h2>
+            <p class="section-subtitle">Proyectos reales entregados con amor</p>
+            <div class="gallery-grid">
+                
+                <div class="polaroid">
+                    <!-- REEMPLAZA ESTA URL CON FOTO DE UN BACKDROP / FONDO DE FOTOS -->
+                    <img src="iglesia.png" alt="Fondo de Fotos EncantArt">
+                    <p>Backdrops para Fotos Instagrameables</p>
+                </div>
+                
+                <div class="polaroid">
+                    <!-- REEMPLAZA ESTA URL CON FOTO DE DETALLES DE MESA -->
+                    <img src="arreglo.png" alt="Centros de Mesa EncantArt">
+                    <p>Centros de Mesa Personalizados</p>
+                </div>
+                
+                <div class="polaroid">
+                    <!-- REEMPLAZA ESTA URL CON FOTO DE UNA ENTRADA ESPECTACULAR -->
+                    <img src="jardin.png" alt="Entrada de Evento">
+                    <p>Entradas Triunfales Mágicas</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (Rosa Barbie) -->
+    <footer>
+        <p>¿Tienes una fecha en mente? ¡No dejes la decoración para última hora!</p>
+        <a href="https://wa.me/TU_NUMERO_AQUI?text=Hola%20EncantArt,%20tengo%20un%20evento%20pronto%20y%20quiero%20separar%20mi%20fecha" class="btn-whatsapp" style="box-shadow: none;" target="_blank">💖 ¡Reservar Fecha de Mi Evento!</a>
+    </footer>
+
+</body>
+</html>
